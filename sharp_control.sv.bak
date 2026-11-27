@@ -1,0 +1,19 @@
+module sharp_control #(parameter int DELAY = 7) (
+    input  logic clk,
+    input  logic vs_in, hs_in, de_in,
+    output logic vs_out, hs_out, de_out
+);
+
+    logic [6:0] vs_delay, hs_delay, de_delay;
+
+    always_ff @(posedge clk) begin
+        vs_delay <= {vs_delay[5:0], vs_in};
+        hs_delay <= {hs_delay[5:0], hs_in};
+        de_delay <= {de_delay[5:0], de_in};
+    end
+
+    assign vs_out = vs_delay[6];
+    assign hs_out = hs_delay[6];
+    assign de_out = de_delay[6];
+
+endmodule
