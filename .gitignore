@@ -153,3 +153,5 @@ $RECYCLE.BIN/
 *.zip
 *.rar
 *.7z
+octave-workspace
+Screenshot*.png
